@@ -1,0 +1,80 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "verify_customer",
+      "description": "Verifies customer identity against records using their customer ID and verification code.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "description": "Unique customer identifier provided by the user."
+          },
+          "verification_code": {
+            "type": "string",
+            "description": "Verification code provided by the customer."
+          }
+        },
+        "required": ["customer_id", "verification_code"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "mark_disposition",
+      "description": "Record the final call disposition. For ALREADY_PAID: call immediately after successful verify_customer when the customer claims they already paid. Do not ask for additional payment info.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "description": "Unique customer identifier."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PTP_COMMITTED",
+              "ALREADY_PAID",
+              "DISPUTE",
+              "HARDSHIP",
+              "WRONG_NUMBER",
+              "DO_NOT_CALL",
+              "NO_INPUT",
+              "ESCALATED",
+              "CALL_COMPLETED"
+            ],
+            "description": "Outcome/disposition status of the call."
+          }
+        },
+        "required": ["customer_id", "status"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "log_promise_to_pay",
+      "description": "Records the customer's commitment to pay a specified amount by a specified date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "description": "Unique customer identifier."
+          },
+          "amount": {
+            "type": "number",
+            "description": "Committed amount to be paid."
+          },
+          "ptp_date": {
+            "type": "string",
+            "description": "Scheduled promise to pay date (YYYY-MM-DD)."
+          }
+        },
+        "required": ["customer_id", "amount", "ptp_date"]
+      }
+    }
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "customers": [
+    {
+      "customer_id": "CUS001",
+      "name": "Rahul Sharma",
+      "phone": "+916301628648",
+      "verification_code": "1234",
+      "loan_type": "Personal Loan",
+      "overdue_amount": 8499,
+      "days_overdue": 12,
+      "due_date": "2026-08-04",
+      "status": "OVERDUE"
+    }
+  ]
+}
